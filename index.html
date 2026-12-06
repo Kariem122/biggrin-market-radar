@@ -99,7 +99,7 @@ function renderBoosterBoxes(){
  const gameOrder=state.market?.games||[{game:"pokemon",label:"Pokémon"},{game:"one-piece",label:"One Piece"},{game:"gundam",label:"Gundam"}];
  const groups=gameOrder.map(g=>{
   const seen=new Set();
-  const boxes=sealedProducts().filter(p=>p.game===g.game&&/\bbooster\s*box\b/i.test(p.name||"")&&!/\b(case|half)\b/i.test(p.name||"")&&!/\b(case|half)\b/i.test(p.variant||""))
+  const boxes=sealedProducts().filter(p=>p.game===g.game&&p.marketPrice!==null&&p.marketPrice!==undefined&&/\bbooster\s*box\b/i.test(p.name||"")&&!/\b(case|half)\b/i.test(p.name||"")&&!/\b(case|half)\b/i.test(p.variant||""))
    .sort((a,b)=>String(b.releaseDate||"").localeCompare(String(a.releaseDate||"")));
   const rows=boxes.filter(p=>{const key=String(p.setId);if(seen.has(key))return false;seen.add(key);return true}).slice(0,6);
   if(!rows.length)return "";
