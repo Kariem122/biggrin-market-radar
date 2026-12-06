@@ -7,7 +7,7 @@
   "games": [
     {
       "game": "pokemon",
-      "label": "Pok�mon"
+      "label": "Pokémon"
     },
     {
       "game": "one-piece",
@@ -31,4 +31,3 @@
   },
   "previousSnapshotAt": null
 }
-
