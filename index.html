@@ -128,13 +128,13 @@ function renderCards(){
 }
 function updateSetOptions(){
  const select=document.querySelector("#set-filter"),current=select.value,setMap=new Map();
- for(const p of products()){
+ for(const p of products().filter(p=>state.game==="all"||p.game===state.game)){
   const token=p.game+"|"+p.setId;
   if(!setMap.has(token))setMap.set(token,{game:p.game,gameLabel:p.gameLabel,setId:p.setId,set:p.set,releaseDate:p.releaseDate||""});
  }
  let options='<option value="all">All sets</option>';
  const gameOrder=state.market?.games||[{game:"pokemon",label:"Pokémon"},{game:"one-piece",label:"One Piece"},{game:"gundam",label:"Gundam"}];
- for(const game of gameOrder){
+ for(const game of gameOrder.filter(g=>state.game==="all"||g.game===state.game)){
   const sets=Array.from(setMap.values()).filter(s=>s.game===game.game).sort((a,b)=>String(b.releaseDate).localeCompare(String(a.releaseDate)));
   if(!sets.length)continue;
   options+='<optgroup label="'+escapeHtml(game.label)+'">'+sets.map(s=>'<option value="'+escapeHtml(s.game+"|"+s.setId)+'">'+escapeHtml(s.set)+' · '+escapeHtml(dateShort(s.releaseDate))+'</option>').join("")+'</optgroup>';
@@ -142,7 +142,7 @@ function updateSetOptions(){
  select.innerHTML=options;
  if(Array.from(setMap.keys()).includes(current))select.value=current;
  const raritySelect=document.querySelector("#rarity-filter"),currentRarity=raritySelect.value;
- const rarities=Array.from(new Set(products().map(p=>String(p.rarity||"").trim()).filter(Boolean))).sort((a,b)=>a.localeCompare(b));
+ const rarities=Array.from(new Set(products().filter(p=>state.game==="all"||p.game===state.game).map(p=>String(p.rarity||"").trim()).filter(Boolean))).sort((a,b)=>a.localeCompare(b));
  raritySelect.innerHTML='<option value="all">All rarities</option>'+rarities.map(r=>'<option value="'+escapeHtml(r)+'">'+escapeHtml(r)+'</option>').join("");
  if(rarities.includes(currentRarity))raritySelect.value=currentRarity;
 }
@@ -151,7 +151,7 @@ async function loadMarket(){
  try{const response=await fetch("./data/market.json?cache="+Date.now(),{cache:"no-store"});if(!response.ok)throw new Error("No market snapshot published yet");state.market=await response.json();updateSetOptions();renderStats();renderSets();renderMoves();renderCards()}
  catch(error){status.textContent="First sync pending";document.querySelector("#cards").innerHTML="";document.querySelector("#empty").style.display="block";document.querySelector("#empty").textContent="The site is ready; the first scheduled data sync will populate prices and recent sets."}
 }
-document.querySelectorAll(".game-tab").forEach(button=>button.addEventListener("click",()=>{document.querySelector(".game-tab.active")?.classList.remove("active");button.classList.add("active");state.game=button.dataset.game;visibleLimit=80;renderSets();renderMoves();renderCards()}));
+document.querySelectorAll(".game-tab").forEach(button=>button.addEventListener("click",()=>{document.querySelector(".game-tab.active")?.classList.remove("active");button.classList.add("active");state.game=button.dataset.game;visibleLimit=80;updateSetOptions();renderSets();renderMoves();renderCards()}));
 const resetCards=()=>{visibleLimit=80;renderCards()};
 document.querySelector("#search").addEventListener("input",resetCards);document.querySelector("#set-filter").addEventListener("change",resetCards);document.querySelector("#rarity-filter").addEventListener("change",resetCards);document.querySelector("#min-price").addEventListener("input",resetCards);document.querySelector("#max-price").addEventListener("input",resetCards);document.querySelector("#bulk-only").addEventListener("change",resetCards);document.querySelector("#sort").addEventListener("change",resetCards);document.querySelector("#load-more").addEventListener("click",()=>{visibleLimit+=80;renderCards()});document.querySelector("#refresh").addEventListener("click",loadMarket);document.querySelector("#watchlist-toggle").addEventListener("click",(event)=>{state.watchlistOnly=!state.watchlistOnly;event.currentTarget.setAttribute("aria-pressed",String(state.watchlistOnly));resetCards()});
 document.querySelector("#cards").addEventListener("click",(event)=>{const button=event.target.closest("[data-save]");if(!button)return;const id=button.dataset.save;if(state.watchlist.has(id))state.watchlist.delete(id);else state.watchlist.add(id);localStorage.setItem("bg-watchlist",JSON.stringify([...state.watchlist]));renderCards()});
