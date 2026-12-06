@@ -79,6 +79,7 @@ async function main() {
       .filter((group) => {
         const name = group.name ?? "";
         if (/^POP\s+Series/i.test(name)) return false;
+        if (/^Miscellaneous Cards & Products$/i.test(name)) return false;
         if (!group.publishedOn && !starterSetName.test(name)) return false;
         if (starterSetName.test(name)) return true;
         if (category.game === "pokemon") return String(group.publishedOn) >= "2024-04-05";
