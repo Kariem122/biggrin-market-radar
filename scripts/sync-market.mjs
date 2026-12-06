@@ -74,10 +74,17 @@ async function main() {
       game: category.game, gameLabel: category.label, id: group.groupId, name: group.name,
       code: group.abbreviation ?? "", releaseDate: group.publishedOn, supplemental: Boolean(group.isSupplemental)
     })));
-    const newestSealedSetIds = new Set(groups
-      .filter((group) => group.publishedOn && !(category.game === "pokemon" && /^POP\s+Series/i.test(group.name ?? "")))
-      .sort((a, b) => String(b.publishedOn).localeCompare(String(a.publishedOn)))
-      .slice(0, 3).map((group) => Number(group.groupId)));
+    const starterSetName = /starter\s*deck|start\s*deck|structure\s*deck|battle\s*deck|battle\s*academy|my\s*first\s*battle|preconstructed/i;
+    const sealedEligibleSetIds = new Set(groups
+      .filter((group) => {
+        const name = group.name ?? "";
+        if (/^POP\s+Series/i.test(name)) return false;
+        if (!group.publishedOn && !starterSetName.test(name)) return false;
+        if (starterSetName.test(name)) return true;
+        if (category.game === "pokemon") return String(group.publishedOn) >= "2024-04-05";
+        return !/\b(promotional?|promo|demo|prerelease)\b/i.test(name);
+      })
+      .map((group) => Number(group.groupId)));
     for (const group of groups) {
       try {
         await sleep(DELAY_MS);
@@ -96,8 +103,9 @@ async function main() {
           const rarity = extended(product, ["Rarity"]);
           const productName = product.name ?? "Unknown product";
           if (!number && !rarity) {
-            const sealedLike = /\b(booster\s*(?:box|display|pack)|elite trainer box|\betb\b|starter deck|structure deck|premium booster|collection box|box set|booster bundle|bundle|tin|blister|display box|sealed product)\b/i.test(productName);
-            if (sealedLike && newestSealedSetIds.has(Number(group.groupId))) {
+            const starterDeckLike = /\b(starter\s*deck|start\s*deck|structure\s*deck|battle\s*deck|league\s*battle\s*deck|deluxe\s*battle\s*deck|battle\s*academy|my\s*first\s*battle)\b/i.test(`${group.name} ${productName}`);
+            const sealedLike = /\b(booster\s*(?:box|display|pack)|elite trainer box|\betb\b|starter deck|start deck|structure deck|battle deck|battle academy|my first battle|premium booster|collection box|box set|booster bundle|bundle|tin|blister|display box|sealed product)\b/i.test(productName);
+            if (sealedLike && (sealedEligibleSetIds.has(Number(group.groupId)) || starterDeckLike)) {
               const priceRows = byProduct.get(Number(product.productId)) ?? [];
               const rows = priceRows.length ? priceRows : [null];
               for (const price of rows) {
