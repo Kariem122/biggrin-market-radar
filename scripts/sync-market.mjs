@@ -56,7 +56,7 @@ async function main() {
     const response = await fetch("https://tcgcsv.com/last-updated.txt", { headers: { "User-Agent": USER_AGENT } });
     if (response.ok) sourceUpdatedAt = (await response.text()).trim();
   } catch {}
-  if (previous?.sourceUpdatedAt && sourceUpdatedAt && previous.sourceUpdatedAt === sourceUpdatedAt && Array.isArray(previous?.sealedProducts)) {
+  if (previous?.sourceUpdatedAt && sourceUpdatedAt && previous.sourceUpdatedAt === sourceUpdatedAt && previous?.sealedCatalogVersion === 2 && Array.isArray(previous?.sealedProducts)) {
     await fs.writeFile(OUTPUT, JSON.stringify(previous));
     console.log("TCGCSV source build is unchanged; keeping the previous market snapshot.");
     return;
@@ -168,7 +168,7 @@ async function main() {
     throw new Error(`Too many failed group syncs (${failures.length}); previous market data was left untouched.`);
   }
   const output = {
-    generatedAt, source: "TCGCSV / TCGplayer daily catalog and market-price export",
+    sealedCatalogVersion: 2, generatedAt, source: "TCGCSV / TCGplayer daily catalog and market-price export",
     sourceUpdatedAt, sourceCadence: "Daily; source build is normally around 20:00 UTC",
     priceThresholdPct: PRICE_MOVE_THRESHOLD, games: CATEGORIES.map(({ game, label }) => ({ game, label })),
     latestSets, products, sealedProducts, priceMoves: moves, sales: { available: false, reason: "No verified daily sales-quantity feed is connected." },
