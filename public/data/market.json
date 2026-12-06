@@ -1,0 +1,34 @@
+{
+  "generatedAt": null,
+  "source": "TCGCSV / TCGplayer daily catalog and market-price export",
+  "sourceUpdatedAt": null,
+  "sourceCadence": "Daily; source build is normally around 20:00 UTC",
+  "priceThresholdPct": 20,
+  "games": [
+    {
+      "game": "pokemon",
+      "label": "Pok�mon"
+    },
+    {
+      "game": "one-piece",
+      "label": "One Piece"
+    },
+    {
+      "game": "gundam",
+      "label": "Gundam"
+    }
+  ],
+  "latestSets": [],
+  "products": [],
+  "priceMoves": [],
+  "sales": {
+    "available": false,
+    "reason": "No verified daily sales-quantity feed is connected."
+  },
+  "sync": {
+    "warnings": [],
+    "warningCount": 0
+  },
+  "previousSnapshotAt": null
+}
+
