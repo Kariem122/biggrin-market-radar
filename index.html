@@ -104,12 +104,11 @@ function renderMoves(){
  container.innerHTML=movers.map(m=>'<article class="move"><img src="'+escapeHtml(m.image)+'" alt="" loading="lazy"><div class="move-info"><div class="move-name">'+escapeHtml(m.name)+'</div><div class="move-meta">'+escapeHtml(m.gameLabel)+' · '+escapeHtml(m.set)+' · '+escapeHtml(m.variant)+'</div></div><div class="move-value '+(m.changePct>=0?"up":"down")+'">'+(m.changePct>0?"+":"")+m.changePct.toFixed(1)+"%</div></article>").join("");
 }
 function renderCards(){
- const query=document.querySelector("#search").value.trim().toLowerCase(),set=document.querySelector("#set-filter").value,rarity=document.querySelector("#rarity-filter").value,sort=document.querySelector("#sort").value;
+ const query=document.querySelector("#search").value.trim().toLowerCase(),set=document.querySelector("#set-filter").value,sort=document.querySelector("#sort").value;
  const minRaw=document.querySelector("#min-price").value,maxRaw=document.querySelector("#max-price").value;
  const minPrice=minRaw===""?null:Number(minRaw),maxPrice=maxRaw===""?null:Number(maxRaw),formatValueOnly=document.querySelector("#format-value-only").checked;
  let list=products().filter(p=>{
   const price=p.marketPrice===null||p.marketPrice===undefined?null:Number(p.marketPrice);
-  const commonOrUncommon=["common","uncommon"].includes(String(p.rarity||"").trim().toLowerCase());
   return (state.game==="all"||p.game===state.game)&&(set==="all"||p.game+"|"+p.setId===set)&&(!state.selectedRarities.size||state.selectedRarities.has(String(p.rarity||"").trim()))&&(!state.watchlistOnly||state.watchlist.has(p.id+"|"+p.variant))&&(!query||(p.name+" "+p.set+" "+p.number+" "+p.rarity).toLowerCase().includes(query))&&
    (minPrice===null||(price!==null&&price>=minPrice))&&(maxPrice===null||(price!==null&&price<=maxPrice))&&(!formatValueOnly||(isCurrentFormatSet(p)&&price!==null&&price<=10))
  });
