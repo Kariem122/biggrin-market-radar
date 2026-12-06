@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0a0f18">
-  <meta name="description" content="A clear, responsive trading card market dashboard for Pok�mon, One Piece, and Gundam.">
+  <meta name="description" content="A clear, responsive trading card market dashboard for Pokémon, One Piece, and Gundam.">
   <title>Big Grin Market Radar</title>
   <style>
     :root{color-scheme:dark;--bg:#0a0f18;--panel:#121a26;--panel2:#182334;--line:#29394f;--text:#eef3fb;--muted:#a5b1c3;--dim:#7c8aa0;--lime:#c8f36a;--mint:#78e0b6;--red:#ff9299;--blue:#93bdff;--violet:#b9a7ff;--gold:#ffdfa0;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -17,7 +17,7 @@
     .set-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.set-card{min-width:0;padding:16px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#151f2e,#101722)}.set-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.set-game{font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}.set-date{font:10px var(--mono);color:var(--dim);white-space:nowrap}.set-title{margin:9px 0 4px;font-weight:800;font-size:16px;letter-spacing:-.025em}.set-code{color:var(--muted);font:11px var(--mono)}
     .moves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.move{display:flex;align-items:center;gap:12px;min-width:0;padding:12px;border:1px solid var(--line);border-radius:15px;background:#111a27}.move img{width:48px;height:64px;object-fit:cover;border-radius:7px;background:#26344a;flex:none}.move-info{min-width:0;flex:1}.move-name{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.move-meta{margin-top:4px;color:var(--dim);font:10px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.move-value{font:12px var(--mono);font-weight:800;white-space:nowrap}.up{color:var(--mint)}.down{color:var(--red)}.empty-box{padding:18px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--muted);font-size:13px;grid-column:1/-1}
     .sales-note{display:flex;align-items:flex-start;gap:11px;margin-top:12px;padding:13px 15px;border:1px solid #4a3e2c;border-radius:13px;background:#211e19;color:#d9caad;font-size:12px;line-height:1.55}.sales-note b{color:var(--gold)}.sales-icon{color:var(--gold);font-weight:900}
-    .toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:21px 0 13px}.toolbar-title{display:flex;align-items:baseline;gap:9px}.toolbar-title h2{margin:0;font-size:20px;letter-spacing:-.04em}.count{color:var(--dim);font:11px var(--mono)}.filters{display:grid;grid-template-columns:minmax(190px,1fr) minmax(150px,200px) minmax(140px,170px) auto;gap:8px;flex:1;max-width:900px}.filters .icon-btn{white-space:nowrap;height:41px}.filters .icon-btn[aria-pressed="true"]{border-color:#627c31;background:#c8f36a18;color:var(--lime)}.search{position:relative}.search:before{content:"?";position:absolute;left:12px;top:7px;color:var(--dim);font-size:19px}.search input,.filters select{width:100%;height:41px;min-width:0;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#111a27;color:var(--text);outline:none}.search input{padding-left:34px}.search input:focus,.filters select:focus{border-color:#91add1}
+    .toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:21px 0 13px}.toolbar-title{display:flex;align-items:baseline;gap:9px}.toolbar-title h2{margin:0;font-size:20px;letter-spacing:-.04em}.count{color:var(--dim);font:11px var(--mono)}.filters{display:grid;grid-template-columns:minmax(190px,1fr) minmax(150px,200px) minmax(140px,170px) auto;gap:8px;flex:1;max-width:900px}.filters .icon-btn{white-space:nowrap;height:41px}.filters .icon-btn[aria-pressed="true"]{border-color:#627c31;background:#c8f36a18;color:var(--lime)}.search{position:relative}.search:before{content:"⌕";position:absolute;left:12px;top:7px;color:var(--dim);font-size:19px}.search input,.filters select{width:100%;height:41px;min-width:0;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#111a27;color:var(--text);outline:none}.search input{padding-left:34px}.search input:focus,.filters select:focus{border-color:#91add1}
     .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:15px;background:linear-gradient(155deg,#151f2e,#101722 75%);transition:transform .16s,border-color .16s}.card:hover{transform:translateY(-2px);border-color:#60748f}.card-main{display:flex;gap:12px;padding:13px;min-height:154px}.card-art{width:94px;height:128px;object-fit:cover;border-radius:9px;background:#26344a;flex:none}.card-info{min-width:0;flex:1}.card-game{color:var(--blue);font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase}.card-name{margin:6px 0 5px;font-size:14px;font-weight:850;line-height:1.25;overflow-wrap:anywhere}.card-set{color:var(--muted);font-size:11px;line-height:1.4}.card-number{margin-top:7px;color:var(--dim);font:10px var(--mono)}.card-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #ffffff13;padding:11px 13px}.market-price{font-size:18px;font-weight:850;letter-spacing:-.04em}.market-label{color:var(--dim);font:9px var(--mono);text-transform:uppercase;letter-spacing:.08em}.change{margin-top:3px;font:10px var(--mono)}.save-btn{border:1px solid var(--line);border-radius:9px;background:#ffffff08;padding:7px 9px;color:var(--muted);font-size:11px}.save-btn.saved{border-color:#627c31;background:#c8f36a18;color:var(--lime)}
     .notice{margin-top:20px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:#101826;color:var(--muted);font-size:11px;line-height:1.6}.notice strong{color:var(--text)}.empty{display:none;grid-column:1/-1;padding:30px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--muted)}.load-more{display:none;margin:16px auto 0;padding:11px 17px;border:1px solid var(--line);border-radius:10px;background:#ffffff08;color:var(--text);font-size:12px}.footer{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:15px;border-top:1px solid #ffffff12;color:var(--dim);font:10px var(--mono)}
     @media(max-width:1120px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.moves{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(3){border-left:0;border-top:1px solid #ffffff14}.stat:nth-child(4){border-top:1px solid #ffffff14}}
@@ -33,20 +33,20 @@
     <div class="top-meta"><span class="dot" aria-hidden="true"></span><span id="data-status">Connecting to data</span><button class="icon-btn" id="refresh" type="button">Refresh data</button></div>
   </header>
   <main id="top">
-    <section class="hero"><div><div class="kicker">Built for the binder hunters</div><h1>See the move.<br>Make the next play.</h1><p>Track the newest sets and daily market-price changes across Pok�mon, One Piece, and Gundam. Filter the catalog fast, save cards to your watchlist, and see exactly when the data was refreshed.</p></div><div class="asof">Market data as of<strong id="asof">Waiting for first sync</strong></div></section>
-    <nav class="games" aria-label="Filter by game"><button class="game-tab active" data-game="all">All games</button><button class="game-tab" data-game="pokemon">Pok�mon</button><button class="game-tab" data-game="one-piece">One Piece</button><button class="game-tab" data-game="gundam">Gundam</button></nav>
+    <section class="hero"><div><div class="kicker">Built for the binder hunters</div><h1>See the move.<br>Make the next play.</h1><p>Track the newest sets and daily market-price changes across Pokémon, One Piece, and Gundam. Filter the catalog fast, save cards to your watchlist, and see exactly when the data was refreshed.</p></div><div class="asof">Market data as of<strong id="asof">Waiting for first sync</strong></div></section>
+    <nav class="games" aria-label="Filter by game"><button class="game-tab active" data-game="all">All games</button><button class="game-tab" data-game="pokemon">Pokémon</button><button class="game-tab" data-game="one-piece">One Piece</button><button class="game-tab" data-game="gundam">Gundam</button></nav>
     <section class="stats" aria-label="Market overview">
-      <div class="stat"><div class="stat-label">Cards tracked</div><div class="stat-value" id="total-cards">-</div><div class="stat-detail">Single-card catalog across supported games</div></div>
-      <div class="stat"><div class="stat-label">Price moves</div><div class="stat-value up" id="move-count">-</div><div class="stat-detail">At least 20% versus the prior daily snapshot</div></div>
-      <div class="stat"><div class="stat-label">Latest source build</div><div class="stat-value" id="source-time">-</div><div class="stat-detail">TCGCSV prices and set catalog</div></div>
+      <div class="stat"><div class="stat-label">Cards tracked</div><div class="stat-value" id="total-cards">—</div><div class="stat-detail">Single-card catalog across supported games</div></div>
+      <div class="stat"><div class="stat-label">Price moves</div><div class="stat-value up" id="move-count">—</div><div class="stat-detail">At least 20% versus the prior daily snapshot</div></div>
+      <div class="stat"><div class="stat-label">Latest source build</div><div class="stat-value" id="source-time">—</div><div class="stat-detail">TCGCSV prices and set catalog</div></div>
       <div class="stat"><div class="stat-label">Sales quantity feed</div><div class="stat-value" id="sales-state">Not connected</div><div class="stat-detail">No unverified sales-volume alerts</div></div>
     </section>
     <section class="section" aria-labelledby="sets-title">
-      <div class="section-head"><div><h2 id="sets-title">Latest sets</h2><p>Latest release groups in the source catalog for each supported game.</p></div><span class="tag">Pok�mon � One Piece � Gundam</span></div>
-      <div class="set-grid" id="latest-sets"><div class="empty" style="display:block">The first data sync will fill in each game's latest sets.</div></div>
+      <div class="section-head"><div><h2 id="sets-title">Latest sets</h2><p>Latest release groups in the source catalog for each supported game.</p></div><span class="tag">Pokémon · One Piece · Gundam</span></div>
+      <div class="set-grid" id="latest-sets"><div class="empty" style="display:block">The first data sync will fill in each game’s latest sets.</div></div>
     </section>
     <section class="section" aria-labelledby="moves-title">
-      <div class="section-head"><div><h2 id="moves-title">Movement worth a look</h2><p>Daily market-price moves; the percentage compares consecutive source snapshots.</p></div><span class="tag">Alert threshold: �20%</span></div>
+      <div class="section-head"><div><h2 id="moves-title">Movement worth a look</h2><p>Daily market-price moves; the percentage compares consecutive source snapshots.</p></div><span class="tag">Alert threshold: ±20%</span></div>
       <div class="moves" id="price-moves"><div class="empty" style="display:block">Price moves will appear after two daily snapshots are available.</div></div>
       <div class="sales-note"><span class="sales-icon">!</span><div><b>Sales-volume alerts are waiting on a verified feed.</b> TCGCSV publishes product catalog and market prices, but not individual daily sale quantities. The dashboard will not treat price movement as sales volume.</div></div>
     </section>
@@ -60,13 +60,13 @@
     </section>
     <aside class="notice"><strong>Data source and timing:</strong> TCGCSV is a daily public export of TCGplayer catalog and market-price data; this site syncs after the source refresh and labels the source timestamp. Market price is an estimate based on recent selling activity, not a guaranteed sale price. This site is an independent Big Grin Games tool and is not affiliated with TCGplayer or the game publishers.</aside>
   </main>
-  <footer class="footer"><span>BIG GRIN GAMES � MARKET RADAR</span><span>Daily source sync � <a href="https://tcgcsv.com/docs" target="_blank" rel="noreferrer">TCGCSV data notes</a></span></footer>
+  <footer class="footer"><span>BIG GRIN GAMES · MARKET RADAR</span><span>Daily source sync · <a href="https://tcgcsv.com/docs" target="_blank" rel="noreferrer">TCGCSV data notes</a></span></footer>
 </div>
 <script>
 const state={market:null,game:"all",watchlistOnly:false,watchlist:new Set(JSON.parse(localStorage.getItem("bg-watchlist")||"[]"))};
 let visibleLimit=80;
 const escapeHtml=(v)=>String(v??"").replace(/[&<>"']/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
-const money=(v)=>v!==null&&v!==undefined&&Number.isFinite(Number(v))?"$"+Number(v).toFixed(2):"-";
+const money=(v)=>v!==null&&v!==undefined&&Number.isFinite(Number(v))?"$"+Number(v).toFixed(2):"—";
 const dateShort=(v)=>{if(!v)return"Date unavailable";const d=new Date(v);return Number.isNaN(d.valueOf())?"Date unavailable":new Intl.DateTimeFormat(undefined,{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"}).format(d)};
 const dateTime=(v)=>{if(!v)return"Waiting for first sync";const d=new Date(v);return Number.isNaN(d.valueOf())?"Timestamp unavailable":new Intl.DateTimeFormat(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"}).format(d)};
 const products=()=>state.market?.products||[];
@@ -91,7 +91,7 @@ function renderMoves(){
  const movers=(state.market?.priceMoves||[]).filter(m=>state.game==="all"||m.game===state.game).slice(0,9);
  const container=document.querySelector("#price-moves");
  if(!movers.length){container.innerHTML='<div class="empty-box">No verified 20% price moves in the current comparison window.</div>';return}
- container.innerHTML=movers.map(m=>'<article class="move"><img src="'+escapeHtml(m.image)+'" alt="" loading="lazy"><div class="move-info"><div class="move-name">'+escapeHtml(m.name)+'</div><div class="move-meta">'+escapeHtml(m.gameLabel)+' � '+escapeHtml(m.set)+' � '+escapeHtml(m.variant)+'</div></div><div class="move-value '+(m.changePct>=0?"up":"down")+'">'+(m.changePct>0?"+":"")+m.changePct.toFixed(1)+"%</div></article>").join("");
+ container.innerHTML=movers.map(m=>'<article class="move"><img src="'+escapeHtml(m.image)+'" alt="" loading="lazy"><div class="move-info"><div class="move-name">'+escapeHtml(m.name)+'</div><div class="move-meta">'+escapeHtml(m.gameLabel)+' · '+escapeHtml(m.set)+' · '+escapeHtml(m.variant)+'</div></div><div class="move-value '+(m.changePct>=0?"up":"down")+'">'+(m.changePct>0?"+":"")+m.changePct.toFixed(1)+"%</div></article>").join("");
 }
 function renderCards(){
  const query=document.querySelector("#search").value.trim().toLowerCase(),set=document.querySelector("#set-filter").value,sort=document.querySelector("#sort").value;
@@ -101,10 +101,10 @@ function renderCards(){
  document.querySelector("#empty").style.display=list.length?"none":"block";
  document.querySelector("#cards").innerHTML=list.slice(0,visibleLimit).map(p=>{
   const id=p.id+"|"+p.variant,saved=state.watchlist.has(id);
-  const change=p.changePct===null?"No prior snapshot":(p.changePct>0?"+":"")+p.changePct.toFixed(1)+"% � 24h";
+  const change=p.changePct===null?"No prior snapshot":(p.changePct>0?"+":"")+p.changePct.toFixed(1)+"% · 24h";
   const art=p.image?'<img class="card-art" src="'+escapeHtml(p.image)+'" alt="'+escapeHtml(p.name)+' card art" loading="lazy">':'<div class="card-art" aria-label="Card image unavailable"></div>';
   const link=p.url?'<a href="'+escapeHtml(p.url)+'" target="_blank" rel="noreferrer" aria-label="Open '+escapeHtml(p.name)+' on TCGplayer">'+art+'</a>':art;
-  return '<article class="card"><div class="card-main">'+link+'<div class="card-info"><div class="card-game">'+escapeHtml(p.gameLabel)+'</div><div class="card-name">'+escapeHtml(p.name)+'</div><div class="card-set">'+escapeHtml(p.set)+'</div><div class="card-number">'+escapeHtml([p.number,p.rarity,p.variant].filter(Boolean).join(" � "))+'</div></div></div><div class="card-bottom"><div><div class="market-label">Market</div><div class="market-price">'+money(p.marketPrice)+'</div><div class="change '+(p.changePct===null?"":p.changePct>=0?"up":"down")+'">'+escapeHtml(change)+'</div></div><button class="save-btn '+(saved?"saved":"")+'" type="button" data-save="'+escapeHtml(id)+'" aria-pressed="'+saved+'">'+(saved?"Saved":"Watch")+'</button></div></article>';
+  return '<article class="card"><div class="card-main">'+link+'<div class="card-info"><div class="card-game">'+escapeHtml(p.gameLabel)+'</div><div class="card-name">'+escapeHtml(p.name)+'</div><div class="card-set">'+escapeHtml(p.set)+'</div><div class="card-number">'+escapeHtml([p.number,p.rarity,p.variant].filter(Boolean).join(" · "))+'</div></div></div><div class="card-bottom"><div><div class="market-label">Market</div><div class="market-price">'+money(p.marketPrice)+'</div><div class="change '+(p.changePct===null?"":p.changePct>=0?"up":"down")+'">'+escapeHtml(change)+'</div></div><button class="save-btn '+(saved?"saved":"")+'" type="button" data-save="'+escapeHtml(id)+'" aria-pressed="'+saved+'">'+(saved?"Saved":"Watch")+'</button></div></article>';
  }).join("");
  const more=document.querySelector("#load-more");
  more.style.display=list.length>visibleLimit?"block":"none";
@@ -128,4 +128,3 @@ loadMarket();setInterval(loadMarket,10*60*1000);
 </script>
 </body>
 </html>
-
