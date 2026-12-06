@@ -1,6 +1,6 @@
 # Big Grin Market Radar
 
-A responsive card-market dashboard for Pok�mon, One Piece, and Gundam, built for Big Grin Games.
+A responsive card-market dashboard for Pokémon, One Piece, and Gundam, built for Big Grin Games.
 
 ## Data and refresh
 
@@ -16,7 +16,7 @@ A responsive card-market dashboard for Pok�mon, One Piece, and Gundam, built f
 - `index.html` controls the page layout, styles, search, filters, and watchlist.
 - `scripts/sync-market.mjs` collects and compares catalog/price data.
 - `.github/workflows/deploy.yml` schedules the sync and deploys the static page through GitHub Pages.
-- Changes pushed to `main` are deployed automatically. The Actions tab also has **Sync market data and deploy site  Run workflow** for a manual refresh.
+- Changes pushed to `main` are deployed automatically. The Actions tab also has **Sync market data and deploy site → Run workflow** for a manual refresh.
 
 ## Run the data sync locally
 
@@ -30,6 +30,5 @@ The script writes `public/data/market.json`. It can read a prior snapshot from `
 
 ## Attribution
 
-Catalog and price data are provided through [TCGCSV](https://tcgcsv.com), which republishes TCGplayer catalog and market-price data. This independent project is not affiliated with TCGplayer, Pok�mon, Bandai, or the game publishers.
-
+Catalog and price data are provided through [TCGCSV](https://tcgcsv.com), which republishes TCGplayer catalog and market-price data. This independent project is not affiliated with TCGplayer, Pokémon, Bandai, or the game publishers.
 
