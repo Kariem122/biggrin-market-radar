@@ -59,7 +59,7 @@
         <div class="filter-control"><label for="max-price">Max price</label><input type="number" id="max-price" min="0" step="0.01" inputmode="decimal" placeholder="No limit"></div>
         <select id="sort" aria-label="Sort cards"><option value="price-high">Market price: high to low</option><option value="price-low">Market price: low to high</option><option value="newest">Newest sets</option><option value="move">Biggest 24h price move</option><option value="velocity" disabled>Highest sales velocity (feed unavailable)</option></select><button class="icon-btn" id="watchlist-toggle" type="button" aria-pressed="false">Watchlist</button>
         <label class="bulk-filter"><input id="format-value-only" type="checkbox"> Format value: current-era sets, cards $10 or less</label>
-        <div class="filter-help">Pokémon uses the current H/I/J Standard-era release window (May 24, 2024 onward); One Piece and Gundam include released sets. Older Pokémon reprints and game-specific banlists are not checked card by card. Sales velocity still needs a verified per-card sales feed.</div>
+        <div class="filter-help">For Pokémon, this uses the H/I/J Standard-era set-release window (May 24, 2024 onward) as a set-level proxy; it cannot identify older legal reprints. One Piece and Gundam include released sets, but card banlists are not applied. Sales velocity still needs a verified per-card sales feed.</div>
       </div></div>
       <div class="cards" id="cards"></div><button class="load-more" id="load-more" type="button">Show more cards</button><div class="empty" id="empty">No cards match those filters.</div>
     </section>
