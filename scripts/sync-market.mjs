@@ -5,7 +5,7 @@ const ROOT = process.cwd();
 const DATA_DIR = path.join(ROOT, "public", "data");
 const OUTPUT = path.join(DATA_DIR, "market.json");
 const CATEGORIES = [
-  { id: 3, game: "pokemon", label: "Pok�mon" },
+  { id: 3, game: "pokemon", label: "Pokémon" },
   { id: 68, game: "one-piece", label: "One Piece" },
   { id: 86, game: "gundam", label: "Gundam" }
 ];
@@ -147,5 +147,4 @@ async function main() {
   }, null, 2));
 }
 main().catch((error) => { console.error(error); process.exitCode = 1; });
-
 
