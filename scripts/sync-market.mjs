@@ -49,19 +49,20 @@ async function readPrevious() {
 async function main() {
   await fs.mkdir(DATA_DIR, { recursive: true });
   const previous = await readPrevious();
-  const prior = new Map((previous?.products ?? []).map((item) => [makeKey(item.id, item.variant), item]));
+  const prior = new Map([...(previous?.products ?? []), ...(previous?.sealedProducts ?? [])].map((item) => [makeKey(item.id, item.variant), item]));
   const generatedAt = new Date().toISOString();
   let sourceUpdatedAt = null;
   try {
     const response = await fetch("https://tcgcsv.com/last-updated.txt", { headers: { "User-Agent": USER_AGENT } });
     if (response.ok) sourceUpdatedAt = (await response.text()).trim();
   } catch {}
-  if (previous?.sourceUpdatedAt && sourceUpdatedAt && previous.sourceUpdatedAt === sourceUpdatedAt) {
+  if (previous?.sourceUpdatedAt && sourceUpdatedAt && previous.sourceUpdatedAt === sourceUpdatedAt && Array.isArray(previous?.sealedProducts)) {
     await fs.writeFile(OUTPUT, JSON.stringify(previous));
     console.log("TCGCSV source build is unchanged; keeping the previous market snapshot.");
     return;
   }
   const products = [];
+  const sealedProducts = [];
   const latestSets = [];
   const failures = [];
 
@@ -73,6 +74,10 @@ async function main() {
       game: category.game, gameLabel: category.label, id: group.groupId, name: group.name,
       code: group.abbreviation ?? "", releaseDate: group.publishedOn, supplemental: Boolean(group.isSupplemental)
     })));
+    const newestSealedSetIds = new Set(groups
+      .filter((group) => group.publishedOn && !(category.game === "pokemon" && /^POP\s+Series/i.test(group.name ?? "")))
+      .sort((a, b) => String(b.publishedOn).localeCompare(String(a.publishedOn)))
+      .slice(0, 3).map((group) => Number(group.groupId)));
     for (const group of groups) {
       try {
         await sleep(DELAY_MS);
@@ -89,7 +94,31 @@ async function main() {
         for (const product of catalog) {
           const number = extended(product, ["Number", "Card Number", "Card #"]);
           const rarity = extended(product, ["Rarity"]);
-          if (!number && !rarity) continue;
+          const productName = product.name ?? "Unknown product";
+          if (!number && !rarity) {
+            const sealedLike = /\b(booster\s*(?:box|display|pack)|elite trainer box|\betb\b|starter deck|structure deck|premium booster|collection box|box set|booster bundle|bundle|tin|blister|display box|sealed product)\b/i.test(productName);
+            if (sealedLike && newestSealedSetIds.has(Number(group.groupId))) {
+              const priceRows = byProduct.get(Number(product.productId)) ?? [];
+              const rows = priceRows.length ? priceRows : [null];
+              for (const price of rows) {
+                const variant = price?.subTypeName || "Normal";
+                const old = prior.get(makeKey(product.productId, variant));
+                const current = price?.marketPrice !== null && price?.marketPrice !== undefined && Number.isFinite(Number(price.marketPrice)) ? Number(price.marketPrice) : null;
+                const before = old?.marketPrice !== null && old?.marketPrice !== undefined && Number.isFinite(Number(old.marketPrice)) ? Number(old.marketPrice) : null;
+                const changePct = current !== null && before !== null && before > 0
+                  ? Math.round(((current - before) / before) * 10000) / 100 : null;
+                sealedProducts.push({
+                  id: Number(product.productId), game: category.game, gameLabel: category.label,
+                  set: group.name, setId: Number(group.groupId), releaseDate: group.publishedOn ?? "",
+                  name: productName, image: product.imageUrl ?? "", url: product.url ?? "", variant,
+                  marketPrice: current,
+                  lowPrice: price?.lowPrice !== null && price?.lowPrice !== undefined && Number.isFinite(Number(price.lowPrice)) ? Number(price.lowPrice) : null,
+                  previousPrice: before, changePct, previousAt: old?.observedAt ?? previous?.generatedAt ?? null, observedAt: generatedAt
+                });
+              }
+            }
+            continue;
+          }
           const priceRows = byProduct.get(Number(product.productId)) ?? [];
           if (!priceRows.length) {
             products.push({
@@ -134,7 +163,7 @@ async function main() {
     generatedAt, source: "TCGCSV / TCGplayer daily catalog and market-price export",
     sourceUpdatedAt, sourceCadence: "Daily; source build is normally around 20:00 UTC",
     priceThresholdPct: PRICE_MOVE_THRESHOLD, games: CATEGORIES.map(({ game, label }) => ({ game, label })),
-    latestSets, products, priceMoves: moves, sales: { available: false, reason: "No verified daily sales-quantity feed is connected." },
+    latestSets, products, sealedProducts, priceMoves: moves, sales: { available: false, reason: "No verified daily sales-quantity feed is connected." },
     sync: { warnings: failures.slice(0, 40), warningCount: failures.length },
     previousSnapshotAt: previous?.generatedAt ?? null
   };
@@ -142,7 +171,7 @@ async function main() {
   await fs.writeFile(temporary, JSON.stringify(output));
   await fs.rename(temporary, OUTPUT);
   console.log(JSON.stringify({
-    generatedAt, sourceUpdatedAt, products: products.length, sets: latestSets.length,
+    generatedAt, sourceUpdatedAt, products: products.length, sealedProducts: sealedProducts.length, sets: latestSets.length,
     priceMoves: moves.length, warnings: failures.length, previousSnapshotAt: output.previousSnapshotAt
   }, null, 2));
 }
