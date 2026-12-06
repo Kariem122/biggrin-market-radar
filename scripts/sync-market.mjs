@@ -56,7 +56,7 @@ async function main() {
     const response = await fetch("https://tcgcsv.com/last-updated.txt", { headers: { "User-Agent": USER_AGENT } });
     if (response.ok) sourceUpdatedAt = (await response.text()).trim();
   } catch {}
-  if (previous?.sourceUpdatedAt && sourceUpdatedAt && previous.sourceUpdatedAt === sourceUpdatedAt && previous?.sealedCatalogVersion === 3 && Array.isArray(previous?.sealedProducts)) {
+  if (previous?.sourceUpdatedAt && sourceUpdatedAt && previous.sourceUpdatedAt === sourceUpdatedAt && previous?.sealedCatalogVersion === 4 && Array.isArray(previous?.sealedProducts)) {
     await fs.writeFile(OUTPUT, JSON.stringify(previous));
     console.log("TCGCSV source build is unchanged; keeping the previous market snapshot.");
     return;
@@ -103,9 +103,12 @@ async function main() {
           const rarity = extended(product, ["Rarity"]);
           const productName = product.name ?? "Unknown product";
           if (!number && !rarity) {
-            const starterDeckLike = /\b(starter\s*deck|start\s*deck|structure\s*deck|battle\s*deck|league\s*battle\s*deck|deluxe\s*battle\s*deck|battle\s*academy|my\s*first\s*battle)\b/i.test(`${group.name} ${productName}`);
-            const sealedLike = /\b(booster\s*(?:box|display|pack)|elite trainer box|\betb\b|starter deck|start deck|structure deck|battle deck|battle academy|my first battle|poster collection|premium booster|collection box|box set|booster bundle|bundle|tin|blister|display box|sealed product)\b/i.test(productName);
-            if (sealedLike && (sealedEligibleSetIds.has(Number(group.groupId)) || starterDeckLike)) {
+            const starterDeckLike = /\b(starter\s*deck|start\s*deck|structure\s*deck|league\s*battle\s*deck|deluxe\s*battle\s*deck|battle\s*academy|my\s*first\s*battle)\b/i.test(`${group.name} ${productName}`);
+            const groupName = group.name ?? "";
+            const nonCardProduct = !number && !rarity;
+            const sealedSetEligible = sealedEligibleSetIds.has(Number(group.groupId)) ||
+              (starterDeckLike && Boolean(group.publishedOn) && !/\b(promotional?|promo|demo|prerelease)\b/i.test(groupName) && !/^Miscellaneous Cards & Products$/i.test(groupName));
+            if (nonCardProduct && sealedSetEligible) {
               const priceRows = byProduct.get(Number(product.productId)) ?? [];
               const rows = priceRows.length ? priceRows : [null];
               for (const price of rows) {
@@ -168,7 +171,7 @@ async function main() {
     throw new Error(`Too many failed group syncs (${failures.length}); previous market data was left untouched.`);
   }
   const output = {
-    sealedCatalogVersion: 3, generatedAt, source: "TCGCSV / TCGplayer daily catalog and market-price export",
+    sealedCatalogVersion: 4, generatedAt, source: "TCGCSV / TCGplayer daily catalog and market-price export",
     sourceUpdatedAt, sourceCadence: "Daily; source build is normally around 20:00 UTC",
     priceThresholdPct: PRICE_MOVE_THRESHOLD, games: CATEGORIES.map(({ game, label }) => ({ game, label })),
     latestSets, products, sealedProducts, priceMoves: moves, sales: { available: false, reason: "No verified daily sales-quantity feed is connected." },
