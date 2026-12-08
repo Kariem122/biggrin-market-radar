@@ -13,6 +13,7 @@ const BASE = "https://tcgcsv.com/tcgplayer";
 const USER_AGENT = "BigGrinMarketRadar/1.0 (daily catalog and price sync)";
 const DELAY_MS = 260;
 const PRICE_MOVE_THRESHOLD = 20;
+const PRICE_MOVE_MIN_DOLLARS = 1;
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 async function getJson(url, allow404 = false) {
