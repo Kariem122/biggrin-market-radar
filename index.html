@@ -11,8 +11,8 @@
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#243852 0,transparent 48%),var(--bg);color:var(--text);font:15px/1.45 var(--sans);min-height:100vh}button,input,select{font:inherit}button{color:inherit;cursor:pointer}a{color:inherit;text-decoration:none}.shell{width:min(1480px,100%);margin:auto;padding:0 32px 48px}
     .topbar{height:74px;border-bottom:1px solid #ffffff15;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px}.brand-mark{width:38px;height:38px;border-radius:12px;background:var(--lime);color:#13180d;display:grid;place-items:center;font-weight:900;letter-spacing:-.08em;transform:rotate(-4deg)}.brand-title{font-size:16px;font-weight:850;letter-spacing:-.04em}.brand-sub{display:block;margin-top:2px;color:var(--muted);font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase}.top-meta{display:flex;align-items:center;gap:9px;color:var(--muted);font:11px var(--mono)}.dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px #78e0b655}.icon-btn{border:1px solid var(--line);border-radius:10px;background:#ffffff08;padding:8px 10px;font-size:12px}
     .hero{padding:35px 0 22px;display:flex;align-items:end;justify-content:space-between;gap:25px}.kicker{color:var(--lime);font:11px var(--mono);letter-spacing:.15em;text-transform:uppercase}.hero h1{margin:10px 0;font-size:clamp(32px,4vw,48px);line-height:1.05;letter-spacing:-.06em}.hero p{margin:0;max-width:690px;color:var(--muted);line-height:1.65}.asof{padding:12px 14px;border:1px solid var(--line);background:#111a27;border-radius:12px;color:var(--muted);font:11px/1.5 var(--mono);min-width:190px}.asof strong{display:block;color:var(--text);font-weight:500;margin-top:4px}
-    .games{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.game-tab{padding:9px 15px;border:1px solid var(--line);border-radius:99px;background:#111a27;color:var(--muted);font-size:13px}.game-tab.active{background:var(--lime);border-color:var(--lime);color:#151b10;font-weight:800}
-    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #30445d;border-radius:17px;overflow:hidden;background:linear-gradient(115deg,#19283a,#111a28 72%)}.stat{padding:17px 19px;min-width:0}.stat+.stat{border-left:1px solid #ffffff14}.stat-label{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.stat-value{font-size:22px;font-weight:850;letter-spacing:-.04em;margin-top:6px;overflow-wrap:anywhere}.stat-detail{font-size:11px;color:var(--dim);margin-top:3px}
+    .games{display:flex;flex-wrap:wrap;align-items:stretch;gap:20px;border-bottom:1px solid var(--line);margin:8px 0 16px}.game-tab{flex:none;padding:11px 2px 10px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--muted);font-size:13px;white-space:nowrap}.game-tab:hover{color:var(--text)}.game-tab.active{border-bottom-color:var(--lime);background:transparent;color:var(--lime);font-weight:800}
+    .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #30445d;border-radius:17px;overflow:hidden;background:linear-gradient(115deg,#19283a,#111a28 72%)}.stat{padding:17px 19px;min-width:0}.stat+.stat{border-left:1px solid #ffffff14}.stat-label{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.stat-value{font-size:22px;font-weight:850;letter-spacing:-.04em;margin-top:6px;overflow-wrap:anywhere}.stat-detail{font-size:11px;color:var(--dim);margin-top:3px}
     .section{margin-top:30px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:13px}.section-head h2{font-size:20px;letter-spacing:-.04em;margin:0}.section-head p{font-size:12px;color:var(--muted);margin:4px 0 0}.tag{border:1px solid var(--line);border-radius:8px;padding:7px 9px;color:var(--muted);font:10px var(--mono);white-space:nowrap}
     .card-art.sealed-card-art{object-fit:contain;background:#0c121c}
     .set-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}.set-grid.single-game{grid-template-columns:minmax(0,1fr)}.set-group{min-width:0;padding:14px;border:1px solid var(--line);border-radius:15px;background:#101722}.set-group-title{margin:0 0 10px;color:var(--blue);font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase}.set-stack{display:grid;gap:8px}.booster-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}.booster-group{min-width:0;padding:14px;border:1px solid var(--line);border-radius:15px;background:#101722}.booster-list{display:grid;gap:8px}.booster-row{display:flex;align-items:center;gap:10px;min-width:0;padding:9px;border:1px solid var(--line);border-radius:11px;background:linear-gradient(145deg,#151f2e,#101722)}.booster-art{width:48px;height:62px;object-fit:contain;border-radius:7px;background:#0c121c;flex:none}.booster-info{min-width:0;flex:1}.booster-name{font-size:12px;font-weight:800;line-height:1.3}.booster-set{margin-top:4px;color:var(--muted);font-size:10px;line-height:1.3}.booster-price{font:13px var(--mono);font-weight:850;white-space:nowrap;color:var(--lime)}.booster-listing{display:inline-block;margin-top:4px;color:var(--blue);font-size:10px}.set-card{min-width:0;padding:12px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#151f2e,#101722)}.set-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.set-game{font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}.set-date{font:10px var(--mono);color:var(--dim);white-space:nowrap}.set-title{margin:9px 0 4px;font-weight:800;font-size:16px;letter-spacing:-.025em}.set-code{color:var(--muted);font:11px var(--mono)}
@@ -21,7 +21,7 @@
     .toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:21px 0 13px}.toolbar-title{display:flex;align-items:baseline;gap:9px}.toolbar-title h2{margin:0;font-size:20px;letter-spacing:-.04em}.count{color:var(--dim);font:11px var(--mono)}.filters{display:grid;grid-template-columns:minmax(190px,1.6fr) minmax(145px,1.1fr) minmax(125px,.9fr) minmax(95px,.7fr) minmax(95px,.7fr) minmax(150px,1.2fr) auto;gap:8px;flex:1;max-width:1220px}.filters .icon-btn{white-space:nowrap;height:41px}.filters input[type=number]{width:100%;height:41px;min-width:0;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:#111a27;color:var(--text);outline:none}.filters input[type=number]:focus{border-color:#91add1}.filter-control{min-width:0}.filter-control label{display:block;margin:0 0 4px 2px;color:var(--dim);font:9px var(--mono);letter-spacing:.07em;text-transform:uppercase}.rarity-picker{position:relative}.rarity-picker summary{display:flex;align-items:center;justify-content:space-between;width:100%;height:41px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#111a27;color:var(--text);cursor:pointer;list-style:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rarity-picker summary::-webkit-details-marker{display:none}.rarity-picker summary:after{content:"▾";color:var(--muted);margin-left:8px}.rarity-options{position:absolute;z-index:5;top:45px;left:0;right:0;max-height:280px;overflow:auto;padding:8px;border:1px solid var(--line);border-radius:11px;background:#111a27;box-shadow:0 12px 30px #0009}.rarity-option{display:flex;align-items:center;gap:8px;padding:7px 6px;border-radius:7px;color:var(--text);font-size:12px;cursor:pointer}.rarity-option:hover{background:#ffffff0c}.rarity-option input{accent-color:var(--lime)}.rarity-empty{padding:8px;color:var(--muted);font-size:11px}.bulk-filter{grid-column:1/-1;display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px}.bulk-filter input{accent-color:var(--lime)}.filter-help{grid-column:1/-1;color:var(--dim);font-size:10px;line-height:1.45;margin-top:-3px}.filters .icon-btn[aria-pressed="true"]{border-color:#627c31;background:#c8f36a18;color:var(--lime)}.search{position:relative}.search:before{content:"⌕";position:absolute;left:12px;top:7px;color:var(--dim);font-size:19px}.search input,.filters select{width:100%;height:41px;min-width:0;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#111a27;color:var(--text);outline:none}.search input{padding-left:34px}.search input:focus,.filters select:focus{border-color:#91add1}
     .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:15px;background:linear-gradient(155deg,#151f2e,#101722 75%);transition:transform .16s,border-color .16s}.card:hover{transform:translateY(-2px);border-color:#60748f}.card-main{display:flex;gap:12px;padding:13px;min-height:154px}.card-art{width:120px;height:164px;object-fit:cover;border-radius:9px;background:#26344a;flex:none}.card-info{min-width:0;flex:1}.card-game{color:var(--blue);font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase}.card-name{margin:6px 0 5px;font-size:14px;font-weight:850;line-height:1.25;overflow-wrap:anywhere}.card-set{color:var(--muted);font-size:11px;line-height:1.4}.card-number{margin-top:7px;color:var(--dim);font:10px var(--mono)}.card-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #ffffff13;padding:11px 13px}.market-price{font-size:18px;font-weight:850;letter-spacing:-.04em}.market-label{color:var(--dim);font:9px var(--mono);text-transform:uppercase;letter-spacing:.08em}.change{margin-top:3px;font:10px var(--mono)}.save-btn{border:1px solid var(--line);border-radius:9px;background:#ffffff08;padding:7px 9px;color:var(--muted);font-size:11px}.save-btn.saved{border-color:#627c31;background:#c8f36a18;color:var(--lime)}
     .notice{margin-top:20px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:#101826;color:var(--muted);font-size:11px;line-height:1.6}.notice strong{color:var(--text)}.empty{display:none;grid-column:1/-1;padding:30px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--muted)}.load-more{display:none;margin:16px auto 0;padding:11px 17px;border:1px solid var(--line);border-radius:10px;background:#ffffff08;color:var(--text);font-size:12px}.footer{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:15px;border-top:1px solid #ffffff12;color:var(--dim);font:10px var(--mono)}
-    @media(max-width:1120px){.booster-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.moves{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(3){border-left:0;border-top:1px solid #ffffff14}.stat:nth-child(4){border-top:1px solid #ffffff14}}
+    @media(max-width:1120px){.booster-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.moves{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(3){border-left:0;border-top:1px solid #ffffff14}}
     @media(max-width:760px){.booster-grid{grid-template-columns:1fr}.shell{padding:0 16px 38px}.topbar{height:66px}.hero{display:block;padding:27px 0 20px}.asof{margin-top:14px}.stats{grid-template-columns:1fr}.stat{padding:14px 16px}.stat+.stat{border-left:0;border-top:1px solid #ffffff14}.set-grid{grid-template-columns:1fr}.set-card{padding:14px}.moves{grid-template-columns:1fr}.toolbar{display:block}.toolbar-title{margin-bottom:12px}.filters{grid-template-columns:1fr 1fr;max-width:none}.search{grid-column:1/-1}.filter-control{grid-column:span 1}.bulk-filter,.filter-help{grid-column:1/-1}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card-main{gap:9px;padding:10px;min-height:150px}.card-art{width:94px;height:128px}.card-name{font-size:13px}.card-set{font-size:10px}.card-bottom{padding:10px}.footer{display:block;line-height:1.9}}
     @media(max-width:430px){.shell{padding-left:13px;padding-right:13px}.cards{grid-template-columns:1fr}.card-main{gap:13px;padding:12px;min-height:184px}.card-art{width:120px;height:160px}.card-name{font-size:15px}.card-set{font-size:10px}.filters{grid-template-columns:1fr 1fr}.search{grid-column:1/-1}.filter-control{grid-column:auto}.bulk-filter,.filter-help{grid-column:1/-1}.section-head{align-items:start;flex-direction:column}.hero h1{font-size:34px}.top-meta{font-size:0}.top-meta .dot{width:9px;height:9px}}
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
@@ -34,11 +34,11 @@
     <div class="top-meta"><span class="dot" aria-hidden="true"></span><span id="data-status">Connecting to data</span><button class="icon-btn" id="refresh" type="button">Refresh data</button></div>
   </header>
   <main id="top">
-    <section class="hero"><div><div class="kicker">Built for the binder hunters</div><h1>See the move.<br>Make the next play.</h1><p>Track the newest sets and daily market-price changes across Pokémon, One Piece, and Gundam. Filter the catalog fast, save cards to your watchlist, and see exactly when the data was refreshed.</p></div><div class="asof">Market data as of<strong id="asof">Waiting for first sync</strong></div></section>
-    <nav class="games" aria-label="Choose game or catalog"><button class="game-tab active" data-game="all" aria-pressed="true">All games</button><button class="game-tab" data-game="pokemon" aria-pressed="false">Pokémon</button><button class="game-tab" data-game="one-piece" aria-pressed="false">One Piece</button><button class="game-tab" data-game="gundam" aria-pressed="false">Gundam</button><button class="game-tab view-tab" id="sealed-view-tab" data-view="sealed" aria-pressed="false">Sealed</button></nav>
+    <div class="dashboard-meta"><span>Daily card market catalog</span><span>Data as of <strong id="asof">Waiting for first sync</strong></span></div>
+    <nav class="games" aria-label="Market sections"><button class="game-tab active" data-game="pokemon" aria-pressed="true">Pokémon</button><button class="game-tab" data-game="one-piece" aria-pressed="false">One Piece</button><button class="game-tab" data-game="gundam" aria-pressed="false">Gundam</button><button class="game-tab view-tab" id="sealed-view-tab" data-view="sealed" aria-pressed="false">Sealed</button><button class="game-tab view-tab" id="one-piece-bulk-tab" data-view="one-piece-bulk" aria-pressed="false">One Piece Bulk Watch</button></nav>
     <section class="stats" aria-label="Market overview">
       <div class="stat"><div class="stat-label">Cards tracked</div><div class="stat-value" id="total-cards">—</div><div class="stat-detail">Single-card catalog across supported games</div></div>
-      <div class="stat"><div class="stat-label">Price moves</div><div class="stat-value up" id="move-count">—</div><div class="stat-detail">At least 20% and $1 versus the prior daily snapshot</div></div>
+      
       <div class="stat"><div class="stat-label">Latest source build</div><div class="stat-value" id="source-time">—</div><div class="stat-detail">TCGCSV prices and set catalog</div></div>
       <div class="stat"><div class="stat-label">Sales quantity feed</div><div class="stat-value" id="sales-state">Not connected</div><div class="stat-detail">No unverified sales-volume alerts</div></div>
     </section>
@@ -46,11 +46,7 @@
       <div class="section-head"><div><h2 id="booster-title">Booster box prices</h2><p>Latest six priced set boxes per game; open Sealed for the full eligible catalog.</p></div><span class="tag">Pokémon · One Piece · Gundam</span></div>
       <div class="booster-grid" id="booster-box-prices"><div class="empty" style="display:block">Booster box prices will appear after the next successful catalog sync.</div></div>
     </section>
-    <section class="section" aria-labelledby="moves-title">
-      <div class="section-head"><div><h2 id="moves-title">Movement worth a look</h2><p>Alerts need a 20% move and at least $1 of actual price change. Cards are ranked by dollar change.</p></div><span class="tag">Alert: ±20% · ±$1</span></div>
-      <div class="moves" id="price-moves"><div class="empty" style="display:block">Price moves will appear after two daily snapshots are available.</div></div>
-      <div class="sales-note"><span class="sales-icon">!</span><div><b>Sales-volume alerts are waiting on a verified feed.</b> TCGCSV publishes product catalog and market prices, but not individual daily sale quantities. The dashboard will not treat price movement as sales volume.</div></div>
-    </section>
+    
     <section class="section" id="catalog-section" aria-labelledby="cards-title">
       <div class="toolbar"><div class="toolbar-title"><h2 id="cards-title">Card catalog</h2><span class="count" id="result-count">0 cards</span></div><div class="filters">
         <label class="search"><input type="search" id="search" placeholder="Search cards, sets, or numbers" aria-label="Search cards, sets, or numbers"></label>
@@ -69,7 +65,7 @@
   <footer class="footer"><span>BIG GRIN GAMES · MARKET RADAR</span><span>Daily source sync · <a href="https://tcgcsv.com/docs" target="_blank" rel="noreferrer">TCGCSV data notes</a></span></footer>
 </div>
 <script>
-const state={market:null,game:"all",view:"cards",watchlistOnly:false,selectedRarities:new Set(),watchlist:new Set(JSON.parse(localStorage.getItem("bg-watchlist")||"[]"))};
+const state={market:null,game:"pokemon",view:"cards",watchlistOnly:false,selectedRarities:new Set(),watchlist:new Set(JSON.parse(localStorage.getItem("bg-watchlist")||"[]"))};
 const POKEMON_STANDARD_ERA_START="2024-05-24";
 const BULK_RARITIES={
  pokemon:["common","uncommon","rare","double rare","secret rare"],
@@ -90,7 +86,6 @@ function renderStats(){
  document.querySelector("#data-status").textContent="Daily source connected";
  document.querySelector("#asof").textContent=dateTime(d.generatedAt);
  document.querySelector("#total-cards").textContent=new Intl.NumberFormat().format(d.products.length);
- document.querySelector("#move-count").textContent=new Intl.NumberFormat().format(meaningfulMoves().length);
  document.querySelector("#source-time").textContent=d.sourceUpdatedAt?dateTime(d.sourceUpdatedAt):"Snapshot ready";
  document.querySelector("#sales-state").textContent=d.sales?.available?"Connected":"Not connected";
 }
@@ -131,31 +126,23 @@ function renderSealed(){
  }).join("");
  const more=document.querySelector("#load-more");more.style.display=list.length>visibleLimit?"block":"none";more.textContent="Show more products ("+Math.min(visibleLimit,list.length)+" of "+list.length+")";
 }
-function meaningfulMoves(){
- return (state.market?.priceMoves||[]).filter(m=>m.previousPrice!==null&&m.previousPrice!==undefined&&m.marketPrice!==null&&m.marketPrice!==undefined&&Math.abs(m.changePct)>=20&&Math.abs(m.marketPrice-m.previousPrice)>=1)
-  .sort((a,b)=>Math.abs(b.marketPrice-b.previousPrice)-Math.abs(a.marketPrice-a.previousPrice)||Math.abs(b.changePct)-Math.abs(a.changePct));
-}
-function renderMoves(){
- const movers=meaningfulMoves().filter(m=>state.game==="all"||m.game===state.game).slice(0,9);
- const container=document.querySelector("#price-moves");
- if(!movers.length){container.innerHTML='<div class="empty-box">No moves met both thresholds: at least 20% and $1 of price change.</div>';return}
- container.innerHTML=movers.map(m=>{const delta=m.marketPrice-m.previousPrice,deltaLabel=(delta>=0?"+":"−")+money(Math.abs(delta));return '<article class="move"><img src="'+escapeHtml(m.image)+'" alt="" loading="lazy"><div class="move-info"><div class="move-name">'+escapeHtml(m.name)+'</div><div class="move-meta">'+escapeHtml(m.gameLabel)+' · '+escapeHtml(m.set)+' · '+escapeHtml(m.variant)+'</div><div class="move-price">'+money(m.previousPrice)+' → '+money(m.marketPrice)+'</div></div><div class="move-value '+(delta>=0?"up":"down")+'">'+(m.changePct>0?"+":"")+m.changePct.toFixed(1)+'%<small>'+deltaLabel+'</small></div></article>'}).join("");
-}
 function renderCards(){
  if(state.view==="sealed"){renderSealed();return}
- document.querySelector("#cards-title").textContent="Card catalog";
+ const onePieceBulk=state.view==="one-piece-bulk";
+ document.querySelector("#cards-title").textContent=onePieceBulk?"One Piece Bulk Watch":"Card catalog";
  const query=document.querySelector("#search").value.trim().toLowerCase(),set=document.querySelector("#set-filter").value,sort=document.querySelector("#sort").value;
  const minRaw=document.querySelector("#min-price").value,maxRaw=document.querySelector("#max-price").value;
  const minPrice=minRaw===""?null:Number(minRaw),maxPrice=maxRaw===""?null:Number(maxRaw),formatValueOnly=document.querySelector("#format-value-only").checked;
  let list=products().filter(p=>{
   const price=p.marketPrice===null||p.marketPrice===undefined?null:Number(p.marketPrice);
-  return (state.game==="all"||p.game===state.game)&&(set==="all"||p.game+"|"+p.setId===set)&&(!state.selectedRarities.size||state.selectedRarities.has(String(p.rarity||"").trim()))&&(!state.watchlistOnly||state.watchlist.has(p.id+"|"+p.variant))&&(!query||(p.name+" "+p.set+" "+p.number+" "+p.rarity).toLowerCase().includes(query))&&
-   (minPrice===null||(price!==null&&price>=minPrice))&&(maxPrice===null||(price!==null&&price<=maxPrice))&&(!formatValueOnly||(isCurrentFormatSet(p)&&isBulkRarity(p)&&price!==null&&price<=10))
+  const gameMatch=onePieceBulk?isOnePieceBulkCard(p):(state.game==="all"||p.game===state.game);
+  return gameMatch&&(set==="all"||p.game+"|"+p.setId===set)&&(!state.selectedRarities.size||state.selectedRarities.has(String(p.rarity||"").trim()))&&(!state.watchlistOnly||state.watchlist.has(p.id+"|"+p.variant))&&(!query||(p.name+" "+p.set+" "+p.number+" "+p.rarity).toLowerCase().includes(query))&&
+   (minPrice===null||(price!==null&&price>=minPrice))&&(maxPrice===null||(price!==null&&price<=maxPrice))&&(onePieceBulk||!formatValueOnly||(isCurrentFormatSet(p)&&isBulkRarity(p)&&price!==null&&price<=10))
  });
- list.sort(sort==="price-low"?(a,b)=>(a.marketPrice??Infinity)-(b.marketPrice??Infinity):sort==="price-high"?(a,b)=>(b.marketPrice??-Infinity)-(a.marketPrice??-Infinity):sort==="move"?(a,b)=>Math.abs(b.changePct??0)-Math.abs(a.changePct??0):(a,b)=>String(b.releaseDate||"").localeCompare(String(a.releaseDate||"")));
+ list.sort(sort==="price-low"?(a,b)=>(a.marketPrice??Infinity)-(b.marketPrice??Infinity):sort==="move"?(a,b)=>Math.abs(b.changePct??0)-Math.abs(a.changePct??0):sort==="newest"&&!onePieceBulk?(a,b)=>String(b.releaseDate||"").localeCompare(String(a.releaseDate||"")):(a,b)=>(b.marketPrice??-Infinity)-(a.marketPrice??-Infinity));
  document.querySelector("#result-count").textContent=new Intl.NumberFormat().format(list.length)+" cards";
  document.querySelector("#empty").style.display=list.length?"none":"block";
- document.querySelector("#empty").textContent="No cards match those filters.";
+ document.querySelector("#empty").textContent=onePieceBulk?"No priced Common, Uncommon, or Rare cards match these filters.":"No cards match those filters.";
  document.querySelector("#cards").innerHTML=list.slice(0,visibleLimit).map(p=>{
   const id=p.id+"|"+p.variant,saved=state.watchlist.has(id);
   const change=p.changePct===null?"No prior snapshot":(p.changePct>0?"+":"")+p.changePct.toFixed(1)+"% · 24h";
@@ -165,24 +152,42 @@ function renderCards(){
  }).join("");
  const more=document.querySelector("#load-more");more.style.display=list.length>visibleLimit?"block":"none";more.textContent="Show more cards ("+Math.min(visibleLimit,list.length)+" of "+list.length+")";
 }
+function isOnePieceBulkCard(product){
+ if(product.game!=="one-piece")return false;
+ const setName=String(product.set||""),release=String(product.releaseDate||"").slice(0,10),today=new Date().toISOString().slice(0,10);
+ if(!release||release>today||/pre[-\s]?release|release\s+(?:event|pack)|\bpromo(?:tional)?\b|event\s+pack/i.test(setName))return false;
+ const code=setName.match(/\b(OP|EB|PRB|ST)[\s-]?0?(\d{1,2})\b/i);
+ const starter=setName.match(/\bstarter\s*deck\s*[-:]?\s*0?(\d{1,2})\b/i);
+ const family=code?code[1].toUpperCase():starter?"ST":"";
+ const number=Number(code?code[2]:starter?starter[1]:0);
+ const inStandardWindow=family==="OP"?number>=5:(family==="ST"?number>=10:(family==="EB"||family==="PRB")&&number>=1);
+ if(!inStandardWindow)return false;
+ const rarity=String(product.rarity||"").trim().toUpperCase();
+ if(!["C","COMMON","UC","UNCOMMON","R","RARE"].includes(rarity))return false;
+ return !(/\bSP\b|parallel|alternate\s*art|alt\s*art/i.test(String(product.name||"")));
+}
 function isCurrentFormatSet(product){
  return product.game!=="pokemon"||(!/^POP\s+Series/i.test(String(product.set||""))&&String(product.releaseDate||"")>=POKEMON_STANDARD_ERA_START);
 }
 function updateViewControls(){
- const sealed=state.view==="sealed";
+ const sealed=state.view==="sealed",bulkMode=state.view==="one-piece-bulk";
  document.querySelector("#rarity-picker").hidden=sealed;
- document.querySelector("#format-filter").hidden=sealed;
- document.querySelector("#format-help").hidden=sealed;
+ document.querySelector("#format-filter").hidden=sealed||bulkMode;
+ const formatHelp=document.querySelector("#format-help");formatHelp.hidden=sealed;
+ formatHelp.textContent=bulkMode?"Standard-era released OP-05+, EB, PRB, and ST-10+ sets. Shows C, UC, and R only; SP, Parallel, and Alternate Art titles are excluded. Reprints can have individual block legality.":"Only Common, Uncommon, Rare, Double Rare, Super Rare, Legend Rare, and Secret Rare labels are included where each game uses them; higher rarity labels such as LR+ and Ultra Rare are excluded. Pokémon uses the H/I/J Standard-era set-release window (May 24, 2024 onward) as a set-level proxy and excludes POP Series; older legal reprints and banlists are not checked.";
  document.querySelector("#watchlist-toggle").hidden=sealed;
  document.querySelector("#search").placeholder=sealed?"Search sealed products or sets":"Search cards, sets, or numbers";
  document.querySelector("#search").setAttribute("aria-label",sealed?"Search sealed products or sets":"Search cards, sets, or numbers");
- for(const option of document.querySelector("#sort").options)if(option.value==="move"||option.value==="velocity")option.hidden=sealed;
- if(sealed&&["move","velocity"].includes(document.querySelector("#sort").value))document.querySelector("#sort").value="price-high";
+ for(const option of document.querySelector("#sort").options)option.hidden=sealed?["move","velocity"].includes(option.value):bulkMode?["newest","move","velocity"].includes(option.value):false;
+ if((sealed||bulkMode)&&["move","velocity","newest"].includes(document.querySelector("#sort").value))document.querySelector("#sort").value="price-high";
 }
 function updateSetOptions(){
- const select=document.querySelector("#set-filter"),current=select.value,setMap=new Map();
+ const select=document.querySelector("#set-filter"),current=select.value,setMap=new Map(),bulkMode=state.view==="one-piece-bulk";
  updateViewControls();
- for(const p of catalogProducts().filter(p=>(state.game==="all"||p.game===state.game)&&(state.view==="sealed"||!document.querySelector("#format-value-only").checked||(isCurrentFormatSet(p)&&isBulkRarity(p))))){
+ for(const p of catalogProducts().filter(p=>{
+  const gameMatch=bulkMode?isOnePieceBulkCard(p):(state.game==="all"||p.game===state.game);
+  return gameMatch&&(state.view==="sealed"||bulkMode||!document.querySelector("#format-value-only").checked||(isCurrentFormatSet(p)&&isBulkRarity(p)));
+ })){
   const token=p.game+"|"+p.setId;
   if(!setMap.has(token))setMap.set(token,{game:p.game,gameLabel:p.gameLabel,setId:p.setId,set:p.set,releaseDate:p.releaseDate||""});
  }
@@ -196,7 +201,10 @@ function updateSetOptions(){
  select.innerHTML=options;
  if(Array.from(setMap.keys()).includes(current))select.value=current;
  const chosenSet=select.value;
- const rarityPool=state.view==="sealed"?[]:products().filter(p=>(state.game==="all"||p.game===state.game)&&(chosenSet==="all"||p.game+"|"+p.setId===chosenSet)&&(!document.querySelector("#format-value-only").checked||(isCurrentFormatSet(p)&&isBulkRarity(p))));
+ const rarityPool=state.view==="sealed"?[]:products().filter(p=>{
+  const gameMatch=bulkMode?isOnePieceBulkCard(p):(state.game==="all"||p.game===state.game);
+  return gameMatch&&(chosenSet==="all"||p.game+"|"+p.setId===chosenSet)&&(bulkMode||!document.querySelector("#format-value-only").checked||(isCurrentFormatSet(p)&&isBulkRarity(p)));
+ });
  const rarities=Array.from(new Set(rarityPool.map(p=>String(p.rarity||"").trim()).filter(Boolean))).sort((a,b)=>a.localeCompare(b));
  state.selectedRarities=new Set([...state.selectedRarities].filter(r=>rarities.includes(r)));
  const optionsBox=document.querySelector("#rarity-options");
@@ -207,20 +215,21 @@ function updateSetOptions(){
 }
 async function loadMarket(){
  const status=document.querySelector("#data-status");status.textContent="Refreshing";
- try{const response=await fetch("./data/market.json?cache="+Date.now(),{cache:"no-store"});if(!response.ok)throw new Error("No market snapshot published yet");state.market=await response.json();updateSetOptions();renderStats();renderBoosterBoxes();renderMoves();renderCards()}
+ try{const response=await fetch("./data/market.json?cache="+Date.now(),{cache:"no-store"});if(!response.ok)throw new Error("No market snapshot published yet");state.market=await response.json();updateSetOptions();renderStats();renderBoosterBoxes();renderCards()}
  catch(error){status.textContent="First sync pending";document.querySelector("#cards").innerHTML="";document.querySelector("#empty").style.display="block";document.querySelector("#empty").textContent="The site is ready; the first scheduled data sync will populate prices and recent sets."}
 }
 document.querySelectorAll(".game-tab").forEach(button=>button.addEventListener("click",()=>{
  if(button.dataset.view){
-  state.view=button.dataset.view;
-  const sealedTab=document.querySelector("#sealed-view-tab");sealedTab.classList.add("active");sealedTab.setAttribute("aria-pressed","true");
-  document.querySelector("#catalog-section").scrollIntoView({behavior:"smooth",block:"start"});
+  state.view=button.dataset.view;state.game=state.view==="sealed"?"all":"one-piece";
  }else{
   state.game=button.dataset.game;state.view="cards";
-  const sealedTab=document.querySelector("#sealed-view-tab");sealedTab.classList.remove("active");sealedTab.setAttribute("aria-pressed","false");
-  document.querySelectorAll('.game-tab[data-game]').forEach(item=>{item.classList.toggle("active",item===button);item.setAttribute("aria-pressed",String(item===button))});
  }
- state.selectedRarities.clear();visibleLimit=80;updateSetOptions();renderBoosterBoxes();renderMoves();renderCards()
+ document.querySelectorAll(".game-tab").forEach(item=>{
+  const active=button.dataset.view?item===button:item.dataset.game===state.game;
+  item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active));
+ });
+ state.selectedRarities.clear();visibleLimit=80;updateSetOptions();renderBoosterBoxes();renderCards();
+ document.querySelector("#catalog-section").scrollIntoView({behavior:"smooth",block:"start"});
 }));
 const resetCards=()=>{visibleLimit=80;renderCards()};
 document.querySelector("#search").addEventListener("input",resetCards);document.querySelector("#set-filter").addEventListener("change",()=>{state.selectedRarities.clear();updateSetOptions();resetCards()});document.querySelector("#rarity-options").addEventListener("change",(event)=>{const input=event.target.closest('input[type="checkbox"]');if(!input)return;if(input.checked)state.selectedRarities.add(input.value);else state.selectedRarities.delete(input.value);document.querySelector("#rarity-summary").textContent=state.selectedRarities.size?[...state.selectedRarities].join(", "):"All rarities";resetCards()});document.querySelector("#min-price").addEventListener("input",resetCards);document.querySelector("#max-price").addEventListener("input",resetCards);document.querySelector("#format-value-only").addEventListener("change",()=>{state.selectedRarities.clear();updateSetOptions();resetCards()});document.querySelector("#sort").addEventListener("change",resetCards);document.querySelector("#load-more").addEventListener("click",()=>{visibleLimit+=80;renderCards()});document.querySelector("#refresh").addEventListener("click",loadMarket);document.querySelector("#watchlist-toggle").addEventListener("click",(event)=>{state.watchlistOnly=!state.watchlistOnly;event.currentTarget.setAttribute("aria-pressed",String(state.watchlistOnly));resetCards()});
