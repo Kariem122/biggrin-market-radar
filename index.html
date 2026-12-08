@@ -81,6 +81,38 @@ const products=()=>state.market?.products||[];
 const sealedProducts=()=>state.market?.sealedProducts||[];
 const catalogProducts=()=>state.view==="sealed"?sealedProducts():products();
 function isBulkRarity(product){return (BULK_RARITIES[product.game]||[]).includes(String(product.rarity||"").trim().toLowerCase())}
+function bulkWatchGame(){return ({"one-piece-bulk":"one-piece","pokemon-bulk":"pokemon","gundam-bulk":"gundam"})[state.view]||null}
+function hasPremiumBulkTitle(product){
+ const title=[product.name,product.variant].filter(Boolean).join(" ");
+ return /\\b(?:SP|TR|parallel|alternate\\s*art|alt\\s*art|manga|full\\s*art|wanted\\s*poster|textured|jolly\\s*roger|dash\\s*pack|misprint|serialized|treasure\\s*rare)\\b/i.test(title);
+}
+function isReleasedBulkProduct(product){
+ const date=String(product.releaseDate||"");
+ return /^\\d{4}-\\d{2}-\\d{2}/.test(date)&&date.slice(0,10)<=new Date().toISOString().slice(0,10);
+}
+function isBulkWatchCard(product,game){
+ if(!product||product.game!==game||!isReleasedBulkProduct(product)||hasPremiumBulkTitle(product))return false;
+ const setName=String(product.set||"")+" "+String(product.setId||"");
+ if(/\\b(?:pre[- ]?release|release[- ]?event|promo(?:tion)?|demo|beta)\\b/i.test(setName))return false;
+ const rarity=String(product.rarity||"").trim().toLowerCase();
+ const bulkRarities={
+  "one-piece":["c","common","uc","uncommon","r","rare"],
+  pokemon:["c","common","u","uncommon","uc","rare","r"],
+  gundam:["c","common","u","uncommon","r","rare"]
+ };
+ if(!(bulkRarities[game]||[]).includes(rarity))return false;
+ if(game==="one-piece"){
+  const code=setName;
+  const eligible=/\\bOP[- ]?0?[5-9]\\b|\\bOP[- ]?[1-9]\\d\\b|\\bEB[- ]?\\d{1,2}\\b|\\bPRB[- ]?\\d{1,2}\\b|\\bST[- ]?(?:1\\d|[2-9]\\d)\\b/i.test(code);
+  return eligible;
+ }
+ if(game==="pokemon")return isCurrentFormatSet(product);
+ return game==="gundam";
+}
+function bulkDollarMove(product){
+ const current=Number(product.marketPrice),previous=Number(product.previousPrice);
+ return Number.isFinite(current)&&Number.isFinite(previous)?Math.abs(current-previous):-Infinity;
+}
 function renderStats(){
  const d=state.market;if(!d)return;
  document.querySelector("#data-status").textContent="Daily source connected";
