@@ -35,7 +35,7 @@
   </header>
   <main id="top">
     <div class="dashboard-meta"><span>Daily card market catalog</span><span>Data as of <strong id="asof">Waiting for first sync</strong></span></div>
-    <nav class="games" aria-label="Market sections"><button class="game-tab active" data-game="pokemon" aria-pressed="true">Pokémon</button><button class="game-tab" data-game="one-piece" aria-pressed="false">One Piece</button><button class="game-tab" data-game="gundam" aria-pressed="false">Gundam</button><button class="game-tab view-tab" id="sealed-view-tab" data-view="sealed" aria-pressed="false">Sealed</button><button class="game-tab view-tab" id="one-piece-bulk-tab" data-view="one-piece-bulk" aria-pressed="false">One Piece Bulk Watch</button></nav>
+    <nav class="games" aria-label="Market sections"><button class="game-tab active" data-game="pokemon" aria-pressed="true">Pokémon</button><button class="game-tab" data-game="one-piece" aria-pressed="false">One Piece</button><button class="game-tab" data-game="gundam" aria-pressed="false">Gundam</button><button class="game-tab view-tab" id="sealed-view-tab" data-view="sealed" aria-pressed="false">Sealed</button><button class="game-tab view-tab" id="one-piece-bulk-tab" data-view="one-piece-bulk" aria-pressed="false">One Piece Bulk Watch</button><button class="game-tab view-tab" id="pokemon-bulk-tab" data-view="pokemon-bulk" aria-pressed="false">Pokémon Bulk Watch</button><button class="game-tab view-tab" id="gundam-bulk-tab" data-view="gundam-bulk" aria-pressed="false">Gundam Bulk Watch</button></nav>
     <section class="stats" aria-label="Market overview">
       <div class="stat"><div class="stat-label">Cards tracked</div><div class="stat-value" id="total-cards">—</div><div class="stat-detail">Single-card catalog across supported games</div></div>
       
@@ -128,64 +128,59 @@ function renderSealed(){
 }
 function renderCards(){
  if(state.view==="sealed"){renderSealed();return}
- const onePieceBulk=state.view==="one-piece-bulk";
- document.querySelector("#cards-title").textContent=onePieceBulk?"One Piece Bulk Watch":"Card catalog";
- const query=document.querySelector("#search").value.trim().toLowerCase(),set=document.querySelector("#set-filter").value,sort=document.querySelector("#sort").value;
+ const bulkGame=bulkWatchGame(),bulkMode=Boolean(bulkGame),query=document.querySelector("#search").value.trim().toLowerCase(),set=document.querySelector("#set-filter").value,sort=document.querySelector("#sort").value;
+ const gameLabels={"one-piece":"One Piece","pokemon":"Pokémon","gundam":"Gundam"};
+ document.querySelector("#cards-title").textContent=bulkMode?gameLabels[bulkGame]+" Bulk Watch":"Card catalog";
  const minRaw=document.querySelector("#min-price").value,maxRaw=document.querySelector("#max-price").value;
  const minPrice=minRaw===""?null:Number(minRaw),maxPrice=maxRaw===""?null:Number(maxRaw),formatValueOnly=document.querySelector("#format-value-only").checked;
  let list=products().filter(p=>{
   const price=p.marketPrice===null||p.marketPrice===undefined?null:Number(p.marketPrice);
-  const gameMatch=onePieceBulk?isOnePieceBulkCard(p):(state.game==="all"||p.game===state.game);
+  const gameMatch=bulkMode?isBulkWatchCard(p,bulkGame):(state.game==="all"||p.game===state.game);
   return gameMatch&&(set==="all"||p.game+"|"+p.setId===set)&&(!state.selectedRarities.size||state.selectedRarities.has(String(p.rarity||"").trim()))&&(!state.watchlistOnly||state.watchlist.has(p.id+"|"+p.variant))&&(!query||(p.name+" "+p.set+" "+p.number+" "+p.rarity).toLowerCase().includes(query))&&
-   (minPrice===null||(price!==null&&price>=minPrice))&&(maxPrice===null||(price!==null&&price<=maxPrice))&&(onePieceBulk||!formatValueOnly||(isCurrentFormatSet(p)&&isBulkRarity(p)&&price!==null&&price<=10))
+   (minPrice===null||(price!==null&&price>=minPrice))&&(maxPrice===null||(price!==null&&price<=maxPrice))&&(bulkMode||!formatValueOnly||(isCurrentFormatSet(p)&&isBulkRarity(p)&&price!==null&&price<=10))
  });
- list.sort(sort==="price-low"?(a,b)=>(a.marketPrice??Infinity)-(b.marketPrice??Infinity):sort==="move"?(a,b)=>Math.abs(b.changePct??0)-Math.abs(a.changePct??0):sort==="newest"&&!onePieceBulk?(a,b)=>String(b.releaseDate||"").localeCompare(String(a.releaseDate||"")):(a,b)=>(b.marketPrice??-Infinity)-(a.marketPrice??-Infinity));
+ list.sort(sort==="price-low"?(a,b)=>(a.marketPrice??Infinity)-(b.marketPrice??Infinity):sort==="move"?(a,b)=>bulkMode?(bulkDollarMove(b)-bulkDollarMove(a)||Math.abs(b.changePct??0)-Math.abs(a.changePct??0)):(Math.abs(b.changePct??0)-Math.abs(a.changePct??0)):sort==="newest"&&!bulkMode?(a,b)=>String(b.releaseDate||"").localeCompare(String(a.releaseDate||"")):(a,b)=>(b.marketPrice??-Infinity)-(a.marketPrice??-Infinity));
  document.querySelector("#result-count").textContent=new Intl.NumberFormat().format(list.length)+" cards";
  document.querySelector("#empty").style.display=list.length?"none":"block";
- document.querySelector("#empty").textContent=onePieceBulk?"No priced Common, Uncommon, or Rare cards match these filters.":"No cards match those filters.";
+ document.querySelector("#empty").textContent=bulkMode?"No priced bulk-rarity cards match these filters.":"No cards match those filters.";
  document.querySelector("#cards").innerHTML=list.slice(0,visibleLimit).map(p=>{
   const id=p.id+"|"+p.variant,saved=state.watchlist.has(id);
-  const change=p.changePct===null?"No prior snapshot":(p.changePct>0?"+":"")+p.changePct.toFixed(1)+"% · 24h";
+  const delta=p.previousPrice===null||p.previousPrice===undefined||p.marketPrice===null||p.marketPrice===undefined?null:Number(p.marketPrice)-Number(p.previousPrice);
+  const change=p.changePct===null?"No prior snapshot":bulkMode?(delta>=0?"+":"−")+money(Math.abs(delta))+" · "+(p.changePct>0?"+":"")+p.changePct.toFixed(1)+"% 24h":(p.changePct>0?"+":"")+p.changePct.toFixed(1)+"% · 24h";
   const art=p.image?'<img class="card-art" src="'+escapeHtml(p.image)+'" alt="'+escapeHtml(p.name)+' card art" loading="lazy">':'<div class="card-art" aria-label="Card image unavailable"></div>';
   const link=p.url?'<a href="'+escapeHtml(p.url)+'" target="_blank" rel="noreferrer" aria-label="Open '+escapeHtml(p.name)+' on TCGplayer">'+art+'</a>':art;
   return '<article class="card"><div class="card-main">'+link+'<div class="card-info"><div class="card-game">'+escapeHtml(p.gameLabel)+'</div><div class="card-name">'+escapeHtml(p.name)+'</div><div class="card-set">'+escapeHtml(p.set)+'</div><div class="card-number">'+escapeHtml([p.number,p.rarity,p.variant].filter(Boolean).join(" · "))+'</div></div></div><div class="card-bottom"><div><div class="market-label">Market</div><div class="market-price">'+money(p.marketPrice)+'</div><div class="change '+(p.changePct===null?"":p.changePct>=0?"up":"down")+'">'+escapeHtml(change)+'</div></div><button class="save-btn '+(saved?"saved":"")+'" type="button" data-save="'+escapeHtml(id)+'" aria-pressed="'+saved+'">'+(saved?"Saved":"Watch")+'</button></div></article>';
  }).join("");
  const more=document.querySelector("#load-more");more.style.display=list.length>visibleLimit?"block":"none";more.textContent="Show more cards ("+Math.min(visibleLimit,list.length)+" of "+list.length+")";
 }
-function isOnePieceBulkCard(product){
- if(product.game!=="one-piece")return false;
- const setName=String(product.set||""),release=String(product.releaseDate||"").slice(0,10),today=new Date().toISOString().slice(0,10);
- if(!release||release>today||/pre[-\s]?release|release\s+(?:event|pack)|\bpromo(?:tional)?\b|event\s+pack/i.test(setName))return false;
- const code=setName.match(/\b(OP|EB|PRB|ST)[\s-]?0?(\d{1,2})\b/i);
- const starter=setName.match(/\bstarter\s*deck\s*[-:]?\s*0?(\d{1,2})\b/i);
- const family=code?code[1].toUpperCase():starter?"ST":"";
- const number=Number(code?code[2]:starter?starter[1]:0);
- const inStandardWindow=family==="OP"?number>=5:(family==="ST"?number>=10:(family==="EB"||family==="PRB")&&number>=1);
- if(!inStandardWindow)return false;
- const rarity=String(product.rarity||"").trim().toUpperCase();
- if(!["C","COMMON","UC","UNCOMMON","R","RARE"].includes(rarity))return false;
- return !(/\bSP\b|\bTR\b|parallel|alternate\s*art|alt\s*art|manga|full\s*art|wanted\s*poster|textured\s*foil|jolly\s*roger\s*foil|pirate\s*foil|dash\s*pack|misprint|\(gold\)|gold\s*stamped|serialized|pre[-\s]?release|release\s+event|\bpromo\b/i.test(String(product.name||"")));
-}
 function isCurrentFormatSet(product){
  return product.game!=="pokemon"||(!/^POP\s+Series/i.test(String(product.set||""))&&String(product.releaseDate||"")>=POKEMON_STANDARD_ERA_START);
 }
 function updateViewControls(){
- const sealed=state.view==="sealed",bulkMode=state.view==="one-piece-bulk";
+ const sealed=state.view==="sealed",bulkGame=bulkWatchGame(),bulkMode=Boolean(bulkGame);
  document.querySelector("#rarity-picker").hidden=sealed;
  document.querySelector("#format-filter").hidden=sealed||bulkMode;
  const formatHelp=document.querySelector("#format-help");formatHelp.hidden=sealed;
- formatHelp.textContent=bulkMode?"Current Standard window: Block 2+ through Mar 31, 2027. Includes released OP-05+, EB, PRB, and ST-10+ sets; only C, UC, and R. Prerelease/release-event/promo groups and SP, TR, Parallel, Alternate Art, Manga, Full Art, Dash Pack, misprint, and other premium/special titles are excluded. Individual reprints can have different block legality.":"Only Common, Uncommon, Rare, Double Rare, Super Rare, Legend Rare, and Secret Rare labels are included where each game uses them; higher rarity labels such as LR+ and Ultra Rare are excluded. Pokémon uses the H/I/J Standard-era set-release window (May 24, 2024 onward) as a set-level proxy and excludes POP Series; older legal reprints and banlists are not checked.";
+ const helpText={
+  "one-piece":"Current Standard window: Block 2+ through Mar 31, 2027. Includes released OP-05+, EB, PRB, and ST-10+ sets; only C, UC, and R. Prerelease/release-event/promo groups and premium/special titles are excluded. Individual reprints can have different block legality.",
+  "pokemon":"Released H/I/J-era sets (May 24, 2024 onward); only Common, Uncommon, and Rare. Promo sets and premium/special-print titles are excluded. Reprint legality can vary.",
+  "gundam":"Released non-promo set groups and starter decks; only C, U, and R. Demo/Beta, promo, and premium/special-print titles are excluded."
+ };
+ formatHelp.textContent=bulkMode?helpText[bulkGame]:"Only Common, Uncommon, Rare, Double Rare, Super Rare, Legend Rare, and Secret Rare labels are included where each game uses them; higher rarity labels such as LR+ and Ultra Rare are excluded. Pokémon uses the H/I/J Standard-era set-release window (May 24, 2024 onward) as a set-level proxy and excludes POP Series; older legal reprints and banlists are not checked.";
  document.querySelector("#watchlist-toggle").hidden=sealed;
  document.querySelector("#search").placeholder=sealed?"Search sealed products or sets":"Search cards, sets, or numbers";
  document.querySelector("#search").setAttribute("aria-label",sealed?"Search sealed products or sets":"Search cards, sets, or numbers");
- for(const option of document.querySelector("#sort").options)option.hidden=sealed?["move","velocity"].includes(option.value):bulkMode?["newest","move","velocity"].includes(option.value):false;
- if((sealed||bulkMode)&&["move","velocity","newest"].includes(document.querySelector("#sort").value))document.querySelector("#sort").value="price-high";
+ for(const option of document.querySelector("#sort").options){
+  option.hidden=sealed?["move","velocity"].includes(option.value):bulkMode?["newest","velocity"].includes(option.value):false;
+  if(option.value==="move")option.textContent=bulkMode?"Biggest dollar move (24h)":"Biggest 24h price move";
+ }
+ if((sealed||bulkMode)&&["velocity","newest"].includes(document.querySelector("#sort").value))document.querySelector("#sort").value="price-high";
 }
 function updateSetOptions(){
- const select=document.querySelector("#set-filter"),current=select.value,setMap=new Map(),bulkMode=state.view==="one-piece-bulk";
+ const select=document.querySelector("#set-filter"),current=select.value,setMap=new Map(),bulkGame=bulkWatchGame(),bulkMode=Boolean(bulkGame);
  updateViewControls();
  for(const p of catalogProducts().filter(p=>{
-  const gameMatch=bulkMode?isOnePieceBulkCard(p):(state.game==="all"||p.game===state.game);
+  const gameMatch=bulkMode?isBulkWatchCard(p,bulkGame):(state.game==="all"||p.game===state.game);
   return gameMatch&&(state.view==="sealed"||bulkMode||!document.querySelector("#format-value-only").checked||(isCurrentFormatSet(p)&&isBulkRarity(p)));
  })){
   const token=p.game+"|"+p.setId;
@@ -202,7 +197,7 @@ function updateSetOptions(){
  if(Array.from(setMap.keys()).includes(current))select.value=current;
  const chosenSet=select.value;
  const rarityPool=state.view==="sealed"?[]:products().filter(p=>{
-  const gameMatch=bulkMode?isOnePieceBulkCard(p):(state.game==="all"||p.game===state.game);
+  const gameMatch=bulkMode?isBulkWatchCard(p,bulkGame):(state.game==="all"||p.game===state.game);
   return gameMatch&&(chosenSet==="all"||p.game+"|"+p.setId===chosenSet)&&(bulkMode||!document.querySelector("#format-value-only").checked||(isCurrentFormatSet(p)&&isBulkRarity(p)));
  });
  const rarities=Array.from(new Set(rarityPool.map(p=>String(p.rarity||"").trim()).filter(Boolean))).sort((a,b)=>a.localeCompare(b));
@@ -220,7 +215,7 @@ async function loadMarket(){
 }
 document.querySelectorAll(".game-tab").forEach(button=>button.addEventListener("click",()=>{
  if(button.dataset.view){
-  state.view=button.dataset.view;state.game=state.view==="sealed"?"all":"one-piece";
+  state.view=button.dataset.view;state.game=state.view==="sealed"?"all":(bulkWatchGame()||({"one-piece-bulk":"one-piece","pokemon-bulk":"pokemon","gundam-bulk":"gundam"}[state.view]||"all"));
  }else{
   state.game=button.dataset.game;state.view="cards";
  }
