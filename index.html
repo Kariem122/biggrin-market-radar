@@ -164,7 +164,7 @@ function isOnePieceBulkCard(product){
  if(!inStandardWindow)return false;
  const rarity=String(product.rarity||"").trim().toUpperCase();
  if(!["C","COMMON","UC","UNCOMMON","R","RARE"].includes(rarity))return false;
- return !(/\bSP\b|parallel|alternate\s*art|alt\s*art|manga|full\s*art|wanted\s*poster|textured\s*foil|jolly\s*roger\s*foil|\(gold\)|gold\s*stamped|serialized|pre[-\s]?release|release\s+event|\bpromo\b/i.test(String(product.name||"")));
+ return !(/\bSP\b|\bTR\b|parallel|alternate\s*art|alt\s*art|manga|full\s*art|wanted\s*poster|textured\s*foil|jolly\s*roger\s*foil|pirate\s*foil|dash\s*pack|misprint|\(gold\)|gold\s*stamped|serialized|pre[-\s]?release|release\s+event|\bpromo\b/i.test(String(product.name||"")));
 }
 function isCurrentFormatSet(product){
  return product.game!=="pokemon"||(!/^POP\s+Series/i.test(String(product.set||""))&&String(product.releaseDate||"")>=POKEMON_STANDARD_ERA_START);
@@ -174,7 +174,7 @@ function updateViewControls(){
  document.querySelector("#rarity-picker").hidden=sealed;
  document.querySelector("#format-filter").hidden=sealed||bulkMode;
  const formatHelp=document.querySelector("#format-help");formatHelp.hidden=sealed;
- formatHelp.textContent=bulkMode?"Current Standard window: Block 2+ through Mar 31, 2027. Includes released OP-05+, EB, PRB, and ST-10+ sets; only C, UC, and R. Prerelease/release-event/promo groups and SP, Parallel, Alternate Art, Manga, Full Art, and other premium titles are excluded. Individual reprints can have different block legality.":"Only Common, Uncommon, Rare, Double Rare, Super Rare, Legend Rare, and Secret Rare labels are included where each game uses them; higher rarity labels such as LR+ and Ultra Rare are excluded. Pokémon uses the H/I/J Standard-era set-release window (May 24, 2024 onward) as a set-level proxy and excludes POP Series; older legal reprints and banlists are not checked.";
+ formatHelp.textContent=bulkMode?"Current Standard window: Block 2+ through Mar 31, 2027. Includes released OP-05+, EB, PRB, and ST-10+ sets; only C, UC, and R. Prerelease/release-event/promo groups and SP, TR, Parallel, Alternate Art, Manga, Full Art, Dash Pack, misprint, and other premium/special titles are excluded. Individual reprints can have different block legality.":"Only Common, Uncommon, Rare, Double Rare, Super Rare, Legend Rare, and Secret Rare labels are included where each game uses them; higher rarity labels such as LR+ and Ultra Rare are excluded. Pokémon uses the H/I/J Standard-era set-release window (May 24, 2024 onward) as a set-level proxy and excludes POP Series; older legal reprints and banlists are not checked.";
  document.querySelector("#watchlist-toggle").hidden=sealed;
  document.querySelector("#search").placeholder=sealed?"Search sealed products or sets":"Search cards, sets, or numbers";
  document.querySelector("#search").setAttribute("aria-label",sealed?"Search sealed products or sets":"Search cards, sets, or numbers");
