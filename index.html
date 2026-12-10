@@ -111,7 +111,8 @@ function isBulkWatchCard(product,game){
   const trainerKit=/\bEX\s*Trainer\s*Kit\s*(?:1(?:\s*(?:&|and)\s*2)?|2)\b/i.test(label);
   const blisterExclusive=/\bBlister\s+Exclusives?\b/i.test(label);
   const miscellaneousGroup=/^Miscellaneous\s+Cards?\s*(?:&|and)\s*Products?$/i.test(group);
-  return isCurrentFormatSet(product)&&!trainerKit&&!blisterExclusive&&!miscellaneousGroup;
+  const ballPattern=/\b(?:Master|P(?:o|ó)ke)\s*Ball\s*Pattern\b/i.test(label+" "+String(product.variant||""));
+  return isCurrentFormatSet(product)&&!trainerKit&&!blisterExclusive&&!miscellaneousGroup&&!ballPattern;
  }
  if(game==="gundam"){
   const identifiers=[product.name,product.number,product.variant,product.rarity].filter(Boolean).join(" ");
