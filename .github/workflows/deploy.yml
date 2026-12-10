@@ -32,6 +32,7 @@ jobs:
         with:
           node-version: "22"
       - name: Sync catalog and prices
+        if: github.event_name != 'push' || contains(toJSON(github.event.head_commit.modified), 'scripts/')
         run: node scripts/sync-market.mjs
       - name: Save the latest comparison snapshot
         run: |
