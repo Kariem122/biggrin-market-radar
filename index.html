@@ -93,7 +93,7 @@ function isReleasedBulkProduct(product){
 function isBulkWatchCard(product,game){
  if(!product||product.game!==game||!isReleasedBulkProduct(product)||hasPremiumBulkTitle(product))return false;
  const setName=String(product.set||"")+" "+String(product.setId||"");
- if(/\b(?:pre[- ]?release|release[- ]?event|promo(?:tion)?|demo|beta)\b/i.test(setName))return false;
+ if(/\b(?:pre[- ]?release|release[- ]?event|promo(?:tional)?|demo|beta)\b/i.test(setName))return false;
  const rarity=String(product.rarity||"").trim().toLowerCase();
  const bulkRarities={
   "one-piece":["c","common","uc","uncommon","r","rare"],
@@ -105,8 +105,21 @@ function isBulkWatchCard(product,game){
   const code=setName;
   return /\bOP[- ]?0?[5-9]\b|\bOP[- ]?[1-9]\d\b|\bEB[- ]?\d{1,2}\b|\bPRB[- ]?\d{1,2}\b|\bST[- ]?(?:1\d|[2-9]\d)\b/i.test(code);
  }
- if(game==="pokemon")return isCurrentFormatSet(product);
- return game==="gundam";
+ if(game==="pokemon"){
+  const group=String(product.set||"").trim();
+  const label=group+" "+String(product.name||"");
+  const trainerKit=/\bEX\s*Trainer\s*Kit\s*(?:1(?:\s*(?:&|and)\s*2)?|2)\b/i.test(label);
+  const blisterExclusive=/\bBlister\s+Exclusives?\b/i.test(label);
+  const miscellaneousGroup=/^Miscellaneous\s+Cards?\s*(?:&|and)\s*Products?$/i.test(group);
+  return isCurrentFormatSet(product)&&!trainerKit&&!blisterExclusive&&!miscellaneousGroup;
+ }
+ if(game==="gundam"){
+  const identifiers=[product.name,product.number,product.variant,product.rarity].filter(Boolean).join(" ");
+  const promotional=/\b(?:promo|promotional)\b/i.test(identifiers);
+  const promoNumber=/^\s*P[- ]?\d{2,}\b/i.test(String(product.number||""));
+  return !promotional&&!promoNumber;
+ }
+ return false;
 }
 function bulkDollarMove(product){
  const current=Number(product.marketPrice),previous=Number(product.previousPrice);
